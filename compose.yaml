@@ -1,0 +1,22 @@
+services:
+  # SERVIÇO DE COMPARTILHAMENTO SAMBA (SKYNET)
+  samba-skynet:
+    container_name: samba-skynet
+    image: dperson/samba
+    restart: always
+    ports:
+      # Porta 445 é a principal para comunicação Samba moderna
+      - "445:445"
+      # Porta 139 (NetBIOS) para compatibilidade com clientes mais antigos
+      - "139:139"
+    volumes:
+      # MUITO IMPORTANTE: Mapeamento do SSD de 1TB
+      # Este caminho deve ser o mesmo do seu servidor:
+      - /media/suporte/dados:/mount/shared
+    environment:
+      # Definição do Compartilhamento: Nome (SKYNET) e pasta interna (/mount/shared)
+      - SHARE=SKYNET;/mount/shared;yes;no;yes;suporte
+    
+    # Configuração de usuário e senha (suporte / suporte123)
+    # A flag -u é mais robusta para esta imagem
+    command: -w "WORKGROUP" -u "suporte;suporte123"
